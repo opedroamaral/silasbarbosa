@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="color-scheme: dark;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f0e0d" />
+  <title>Dr. Silas Barbosa Dias — Psicanálise Teoterapêutica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --bg-dark:    #0f0e0d;
+      --bg-light:   #f5f0e8;
+      --text-dark:  #e8e0d0;
+      --text-light: #1a1714;
+      --accent:     #9b2c2c;
+      --accent-gold:#c9a84c;
+      --border:     rgba(201,168,76,0.2);
+      --max:        1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Utilities ── */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+
+    .section-light {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    .label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--accent-gold);
+      margin: 1.5rem 0;
+    }
+
+    .divider--center { margin: 1.5rem auto; }
+
+    /* ornamental separator */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0;
+      opacity: 0.4;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--accent-gold);
+    }
+    .ornament span { color: var(--accent-gold); font-size: 0.7rem; letter-spacing: 0.3em; font-family: 'Inter', sans-serif; }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 0;
+      background: rgba(15,14,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.3s;
+    }
+
+    nav .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: rgba(232,224,208,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent-gold); }
+    .nav-links a:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; border-radius: 2px; }
+
+    .nav-cta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.5rem 1.2rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+    .nav-cta:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
+    .nav-cta { touch-action: manipulation; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; border-radius: 2px; }
+    .hamburger span { display: block; width: 22px; height: 1px; background: var(--text-dark); pointer-events: none; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 60%, rgba(155,44,44,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 50% 100%, rgba(201,168,76,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* subtle grain */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 400;
+      max-width: 820px;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    #hero h1 em {
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      max-width: 560px;
+      color: rgba(232,224,208,0.7);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+
+    .btn-primary {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 2rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-primary:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
+    .btn-primary { touch-action: manipulation; }
+
+    .btn-ghost {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent-gold); transform: translateY(-1px); }
+    .btn-ghost:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 4px; }
+    .btn-ghost { touch-action: manipulation; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+
+    .hero-scroll span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(232,224,208,0.4);
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent-gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ── Sobre ── */
+    #sobre {
+      padding: 7rem 0;
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sobre-foto {
+      position: relative;
+    }
+
+    .foto-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, rgba(155,44,44,0.15), rgba(15,14,13,0.6));
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .foto-placeholder span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: rgba(201,168,76,0.4);
+      text-transform: uppercase;
+    }
+
+    .foto-ornament {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 60%;
+      height: 60%;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    .sobre-text h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .sobre-text p {
+      margin-bottom: 1.25rem;
+      color: rgba(232,224,208,0.85);
+    }
+
+    .sobre-quote {
+      margin-top: 2rem;
+      padding: 1.5rem 0 1.5rem 2rem;
+      border-left: 2px solid var(--accent);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--accent-gold);
+    }
+
+    /* ── Teoterapia ── */
+    #teoterapia {
+      padding: 7rem 0;
+    }
+
+    .teo-header {
+      max-width: 680px;
+      margin-bottom: 4rem;
+    }
+
+    .teo-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 1.25rem;
+    }
+
+    .teo-text {
+      color: rgba(232,224,208,0.8);
+      margin-bottom: 1rem;
+    }
+
+    .pilares {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+
+    .pilar {
+      background: var(--bg-dark);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pilar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .pilar:hover::before { transform: scaleX(1); }
+
+    .pilar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      color: rgba(201,168,76,0.15);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .pilar h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pilar p {
+      font-size: 0.9rem;
+      color: rgba(232,224,208,0.65);
+      line-height: 1.7;
+    }
+
+    /* ── Formações ── */
+    #formacoes {
+      padding: 7rem 0;
+    }
+
+    .sec-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .sec-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .sec-header p {
+      max-width: 520px;
+      margin: 0 auto;
+      color: rgba(26,23,20,0.7);
+    }
+
+    .sec-header-dark p { color: rgba(232,224,208,0.65); }
+
+    .produtos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5px;
+      background: rgba(26,23,20,0.15);
+    }
+
+    .produto-card {
+      background: var(--bg-light);
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .produto-card:hover { transform: translateY(-3px); }
+
+    .produto-tag {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .produto-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-light);
+    }
+
+    .produto-card p {
+      font-size: 0.9rem;
+      color: rgba(26,23,20,0.65);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .produto-link {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+
+    .produto-link:hover { gap: 0.7rem; }
+
+    /* ── Planos ── */
+    #planos {
+      padding: 7rem 0;
+    }
+
+    .planos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5px;
+      background: var(--border);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .plano {
+      background: var(--bg-dark);
+      padding: 3rem 2.5rem;
+    }
+
+    .plano--destaque {
+      background: linear-gradient(160deg, rgba(155,44,44,0.08), var(--bg-dark));
+      position: relative;
+    }
+
+    .plano--destaque::before {
+      content: 'Recomendado';
+      position: absolute;
+      top: -1px; right: 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.3rem 0.75rem;
+    }
+
+    .plano-nome {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+
+    .plano-preco {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .plano-periodo {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(232,224,208,0.5);
+      margin-bottom: 2rem;
+    }
+
+    .plano-items {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .plano-items li {
+      font-size: 0.9rem;
+      color: rgba(232,224,208,0.75);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .plano-items li::before {
+      content: '—';
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Formação Profissional ── */
+    #profissional {
+      padding: 7rem 0;
+    }
+
+    .prof-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .prof-text h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 1.5rem;
+      color: var(--text-light);
+    }
+
+    .prof-text p {
+      color: rgba(26,23,20,0.75);
+      margin-bottom: 1.25rem;
+    }
+
+    .prof-features {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .prof-features li {
+      font-size: 0.9rem;
+      color: rgba(26,23,20,0.7);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(26,23,20,0.1);
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .prof-features li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .prof-visual {
+      background: linear-gradient(160deg, rgba(155,44,44,0.1), rgba(26,23,20,0.05));
+      border: 1px solid rgba(26,23,20,0.12);
+      border-radius: 2px;
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .prof-visual .stat {
+      margin-bottom: 2rem;
+    }
+
+    .prof-visual .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .prof-visual .stat-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(26,23,20,0.5);
+      margin-top: 0.25rem;
+    }
+
+    /* ── Citação ── */
+    #citacao {
+      padding: 8rem 0;
+      text-align: center;
+    }
+
+    #citacao blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      font-style: italic;
+      max-width: 780px;
+      margin: 0 auto;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    #citacao blockquote::before {
+      content: '\201C';
+      display: block;
+      font-size: 5rem;
+      line-height: 0.6;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    #citacao cite {
+      display: block;
+      margin-top: 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-style: normal;
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 4rem 0 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: rgba(232,224,208,0.5);
+      margin-top: 1rem;
+      max-width: 320px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul { list-style: none; }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.9rem;
+      color: rgba(232,224,208,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--text-dark); }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(232,224,208,0.3);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .social-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      color: rgba(232,224,208,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .social-links a:hover { color: var(--accent-gold); }
+
+    /* ── Scroll offset for fixed navbar ── */
+    section[id], footer[id] { scroll-margin-top: 72px; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 0.9; transform: scaleY(1.1); }
+    }
+
+    /* scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      #hero h1, .hero-eyebrow, .hero-sub, .hero-actions, .hero-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .sobre-grid,
+      .prof-inner { grid-template-columns: 1fr; gap: 3rem; }
+
+      .foto-ornament { display: none; }
+
+      .pilares { grid-template-columns: 1fr; }
+
+      .planos-grid { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-cta   { display: none; }
+      .hamburger { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--bg-dark);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .produtos-grid { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+      /* ── Skip link ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      border-radius: 0 0 4px 4px;
+      z-index: 200;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Ir para o conteúdo</a>
+
+  <!-- ── NAVBAR ── -->
+  <nav id="navbar" aria-label="Navegação principal">
+    <div class="inner">
+      <a href="#hero" class="nav-logo">
+        <!-- substitua pelo arquivo da logo real -->
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M18 4 L18 22 M13 8 L23 8" stroke="#9b2c2c" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M6 30 Q18 18 30 30" stroke="#9b2c2c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div class="nav-logo-text">
+          Dr. Silas Barbosa Dias
+          <span>Psicanálise Teoterapêutica</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#teoterapia">Teoterapia</a></li>
+        <li><a href="#formacoes">Formações</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#profissional">Para Profissionais</a></li>
+      </ul>
+
+      <a href="#formacoes" class="nav-cta">Começar</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <main id="main-content">
+  <section id="hero">
+    <p class="label hero-eyebrow">Psicanalista · Teólogo · Terapeuta</p>
+    <h1>Onde a <em>alma encontra</em><br>a ciência da cura</h1>
+    <p class="hero-sub">
+      Uma abordagem integrativa que une psicanálise, teologia e desenvolvimento humano para transformar vidas em profundidade.
+    </p>
+    <div class="hero-actions">
+      <a href="#formacoes" class="btn-primary">Conhecer as Formações</a>
+      <a href="#sobre" class="btn-ghost">Quem é o Dr. Silas</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Descer</span>
+    </div>
+  </section>
+
+  <!-- ── SOBRE ── -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-foto reveal">
+          <div class="foto-placeholder">
+            <span>Foto do Dr. Silas</span>
+          </div>
+          <div class="foto-ornament"></div>
+        </div>
+        <div class="sobre-text reveal">
+          <p class="label">Sobre</p>
+          <div class="divider"></div>
+          <h2>Dr. Silas<br>Barbosa Dias</h2>
+          <p>
+            Psicanalista e teólogo com décadas de atuação clínica e acadêmica, o Dr. Silas desenvolveu a Psicanálise Teoterapêutica — uma síntese original que integra o rigor da psicanálise com a profundidade da tradição cristã.
+          </p>
+          <p>
+            Sua trajetória começa na escuta clínica e se expande para a formação de terapeutas e conselheiros ao redor do Brasil, oferecendo ferramentas concretas para quem deseja cuidar do ser humano em sua totalidade.
+          </p>
+          <p>
+            Autor de cursos, livros e programas de formação profissional, é referência em uma abordagem que não separa o psíquico do espiritual — porque o ser humano, em sua essência, é indivisível.
+          </p>
+          <blockquote class="sobre-quote">
+            &#8220;A cura verdadeira não ignora a alma; ela começa nela.&#8221;
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEOTERAPIA ── -->
+  <section id="teoterapia">
+    <div class="container">
+      <div class="teo-header reveal">
+        <p class="label">Por que Teoterapia?</p>
+        <div class="divider"></div>
+        <h2>Uma ciência para o ser humano inteiro</h2>
+        <p class="teo-text">
+          A Teoterapia nasce da convicção de que a psicologia e a espiritualidade não são campos opostos — são dimensões complementares do mesmo ser. Quando trabalhadas juntas, produzem transformações que nenhuma delas alcança sozinha.
+        </p>
+        <p class="teo-text">
+          Não se trata de substituir a terapia pela fé, nem a fé pela terapia. É sobre integrar as duas, com método, ética e profundidade.
+        </p>
+      </div>
+
+      <div class="pilares">
+        <div class="pilar reveal">
+          <div class="pilar-num">01</div>
+          <h3>Psicanálise Aplicada</h3>
+          <p>Leitura profunda do inconsciente, dos vínculos e dos padrões que governam nossas escolhas — com base nos grandes nomes da psicanálise clássica e contemporânea.</p>
+        </div>
+        <div class="pilar reveal">
+          <div class="pilar-num">02</div>
+          <h3>Dimensão Espiritual</h3>
+          <p>Integração criteriosa da fé cristã como recurso terapêutico: narrativa, propósito, perdão e transcendência a serviço da saúde mental e emocional.</p>
+        </div>
+        <div class="pilar reveal">
+          <div class="pilar-num">03</div>
+          <h3>Prática Transformadora</h3>
+          <p>Técnicas concretas e protocolos aplicáveis na clínica, no aconselhamento pastoral e no desenvolvimento pessoal — para quem trabalha com pessoas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FORMAÇÕES E PRODUTOS ── -->
+  <section id="formacoes" class="section-light">
+    <div class="container" style="padding-top:7rem; padding-bottom:7rem;">
+      <div class="sec-header reveal">
+        <p class="label" style="color:var(--accent);">Formações &amp; Produtos</p>
+        <div class="divider divider--center" style="background:var(--accent);"></div>
+        <h2>O que o Dr. Silas oferece</h2>
+        <p>Cursos, assinaturas e programas desenvolvidos para leigos em busca de crescimento e profissionais em formação.</p>
+      </div>
+
+      <div class="produtos-grid">
+        <div class="produto-card reveal">
+          <div class="produto-tag">Curso Online</div>
+          <h3>Fundamentos da Teoterapia</h3>
+          <p>Introdução completa aos conceitos centrais da abordagem teoterapêutica — ideal para quem quer começar com bases sólidas.</p>
+          <a href="#" class="produto-link">Saiba mais →</a>
+        </div>
+        <div class="produto-card reveal">
+          <div class="produto-tag">Curso Online</div>
+          <h3>Psicanálise e Espiritualidade</h3>
+          <p>Aprofundamento nas relações entre o inconsciente e a vida espiritual, com leitura de casos e aplicações práticas.</p>
+          <a href="#" class="produto-link">Saiba mais →</a>
+        </div>
+        <div class="produto-card reveal">
+          <div class="produto-tag">Assinatura</div>
+          <h3>Conteúdo Mensal</h3>
+          <p>Acesso a aulas, meditações guiadas, artigos e lives exclusivas. O caminho contínuo para quem quer crescer todo mês.</p>
+          <a href="#planos" class="produto-link">Ver planos →</a>
+        </div>
+        <div class="produto-card reveal">
+          <div class="produto-tag">Formação Profissional</div>
+          <h3>Psicanálise Teoterapêutica</h3>
+          <p>Programa completo de formação para terapeutas, conselheiros e pastores. Certificação reconhecida e supervisão incluída.</p>
+          <a href="#profissional" class="produto-link">Ver formação →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PLANOS ── -->
+  <section id="planos">
+    <div class="container" style="padding-top:7rem; padding-bottom:7rem;">
+      <div class="sec-header sec-header-dark reveal">
+        <p class="label">Assinatura</p>
+        <div class="divider divider--center"></div>
+        <h2>Escolha seu plano</h2>
+        <p class="teo-text" style="max-width:480px;margin:0 auto;">Acesso contínuo a conteúdos que transformam — na velocidade que funciona para você.</p>
+      </div>
+
+      <div class="planos-grid">
+        <div class="plano reveal">
+          <p class="plano-nome">Básico</p>
+          <div class="plano-preco">R$ 47<span style="font-size:1rem;font-weight:400;color:rgba(232,224,208,0.4)">/mês</span></div>
+          <p class="plano-periodo">Acesso mensal · Cancele quando quiser</p>
+          <ul class="plano-items">
+            <li>Biblioteca de aulas gravadas</li>
+            <li>Artigos e reflexões semanais</li>
+            <li>Meditações guiadas</li>
+            <li>Acesso à comunidade</li>
+          </ul>
+          <a href="#" class="btn-ghost" style="display:block;text-align:center;">Assinar Básico</a>
+        </div>
+        <div class="plano plano--destaque reveal">
+          <p class="plano-nome">Premium</p>
+          <div class="plano-preco">R$ 97<span style="font-size:1rem;font-weight:400;color:rgba(232,224,208,0.4)">/mês</span></div>
+          <p class="plano-periodo">Acesso total · Cancele quando quiser</p>
+          <ul class="plano-items">
+            <li>Tudo do plano Básico</li>
+            <li>Lives mensais com o Dr. Silas</li>
+            <li>Sessões de grupo em pequenos grupos</li>
+            <li>Desconto em cursos e formações</li>
+            <li>Acesso antecipado a novos conteúdos</li>
+          </ul>
+          <a href="#" class="btn-primary" style="display:block;text-align:center;">Assinar Premium</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FORMAÇÃO PROFISSIONAL ── -->
+  <section id="profissional" class="section-light">
+    <div class="container" style="padding-top:7rem; padding-bottom:7rem;">
+      <div class="prof-inner">
+        <div class="prof-text reveal">
+          <p class="label" style="color:var(--accent);">Para Profissionais</p>
+          <div class="divider" style="background:var(--accent);"></div>
+          <h2>Formação em Psicanálise Teoterapêutica</h2>
+          <p>
+            Um programa de formação completo para terapeutas, psicólogos, conselheiros pastorais e líderes que desejam integrar psicanálise e espiritualidade em sua prática clínica.
+          </p>
+          <p>
+            Com metodologia rigorosa, supervisão de casos reais e certificação reconhecida, a formação capacita o profissional a atuar com segurança e profundidade.
+          </p>
+          <ul class="prof-features">
+            <li>Módulos teóricos de psicanálise clássica e aplicada</li>
+            <li>Integração com teologia e espiritualidade cristã</li>
+            <li>Supervisão clínica com o Dr. Silas</li>
+            <li>Estudos de caso e práticas guiadas</li>
+            <li>Certificação ao final do programa</li>
+            <li>Acesso vitalício ao material didático</li>
+          </ul>
+          <a href="#" class="btn-primary">Quero me inscrever</a>
+        </div>
+
+        <div class="prof-visual reveal">
+          <div class="stat">
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Profissionais formados</div>
+          </div>
+          <div class="ornament"><span>✦</span></div>
+          <div class="stat">
+            <div class="stat-num">12</div>
+            <div class="stat-label">Módulos de formação</div>
+          </div>
+          <div class="ornament"><span>✦</span></div>
+          <div class="stat">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Anos de experiência clínica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CITAÇÃO ── -->
+  <section id="citacao">
+    <div class="container">
+      <blockquote>
+        A Teoterapia não é uma técnica. É um encontro — entre o que a ciência ilumina e o que a fé sustenta — no coração do ser humano.
+      </blockquote>
+      <cite>— Dr. Silas Barbosa Dias</cite>
+    </div>
+  </section>
+
+  </main><!-- /#main-content -->
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="label" style="color:var(--accent-gold);">Dr. Silas Barbosa Dias</p>
+          <p>Psicanálise Teoterapêutica — integrando ciência e fé a serviço da cura humana.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#teoterapia">Teoterapia</a></li>
+            <li><a href="#formacoes">Formações</a></li>
+            <li><a href="#planos">Planos</a></li>
+            <li><a href="#profissional">Para Profissionais</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@silasbarbosadias.org">contato@silasbarbosadias.org</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Dr. Silas Barbosa Dias. Todos os direitos reservados.</p>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Scroll reveal ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Navbar scroll shrink ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.style.padding = window.scrollY > 60 ? '0.75rem 0' : '1.25rem 0';
+    });
+
+    // ── Mobile menu ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+
+    function toggleMenu(open) {
+      const isOpen = open !== undefined ? open : !navLinks.classList.contains('open');
+      navLinks.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      hamburger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    hamburger.addEventListener('click', () => toggleMenu());
+
+    // close menu on link click
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => toggleMenu(false));
+    });
+
+    // close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) toggleMenu(false);
+    });
+  </script>
+</body>
+</html>
